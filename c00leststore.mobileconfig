@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>IsRemovable</key>
+			<true/>
+			<key>Label</key>
+			<string>c00lestStore</string>
+			<key>PayloadIdentifier</key>
+			<string>com.c00leststore.webclip</string>
+			<key>PayloadType</key>
+			<string>com.apple.webClip.managed</string>
+			<key>PayloadUUID</key>
+			<string>5AEE60AC-CAF1-4C66-8A11-D958672CFE9C</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>URL</key>
+			<string>https://adamisfunnyz601-byte.github.io/c00lestStore/</string>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Adds the c00lestStore website to your Home Screen.</string>
+	<key>PayloadDisplayName</key>
+	<string>c00lestStore</string>
+	<key>PayloadIdentifier</key>
+	<string>com.c00leststore.profile</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>CF74D13D-7B12-4D5D-B96B-039FD728B7B0</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

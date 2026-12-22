@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>c00lestStore</title>
+<meta name="claude:search" content="A setup guide for sideloading SideStore and LiveContainer on iPhone and iPad. Enter your iOS version to see the steps that apply.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#eef2ff;--ink:#14163a;--card:#fff;--pop:#3b30e0;--on:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10112b;--ink:#eceeff;--card:#1c1e45;--pop:#ffd23f;--on:#14163a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#10112b;--ink:#eceeff;--card:#1c1e45;--pop:#ffd23f;--on:#14163a;color-scheme:dark}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+main{max-width:36rem;margin:auto;padding:2.5rem 1.25rem}
+h1{font-size:clamp(2.6rem,13vw,4.5rem);line-height:1;margin:0 0 .5rem;font-weight:800;color:var(--pop);letter-spacing:-.03em}
+form{display:flex;gap:.5rem;margin:1.5rem 0}
+input,button{font:inherit;padding:.8rem 1rem;border-radius:.6rem;border:2px solid var(--pop)}
+input{flex:1;min-width:0;background:var(--card);color:var(--ink)}
+button{background:var(--pop);color:var(--on);font-weight:800;cursor:pointer}
+#out{background:var(--card);padding:1rem 1.25rem;border-radius:.6rem}
+li{margin:.5rem 0}a{color:var(--pop)}
+</style>
+</head>
+<body>
+<main>
+<h1>c00lestStore</h1>
+<p>Get SideStore and LiveContainer on your iPhone or iPad. Find your version in Settings, General, About.</p>
+<form id="f"><input id="v" inputmode="decimal" placeholder="iOS version, e.g. 26.2" aria-label="iOS version" required><button>Show steps</button></form>
+<div id="out" aria-live="polite">Your steps will appear here.</div>
+<p><button type="button" id="r">I just refreshed my apps</button> <span id="d" aria-live="polite"></span></p>
+<p><a href="c00leststore.mobileconfig">Add to Home Screen (install profile)</a></p>
+<p>This site never asks for your Apple password. Free-account apps last 7 days, so refresh them in SideStore before then.</p>
+<p>Built around <a href="https://github.com/FrizzleM/SideInstaller">SideInstaller by FrizzleM</a>. Not affiliated with Apple or the SideInstaller project.</p>
+</main>
+<script>
+const a=(u,t)=>`<a href="${u}">${t}</a>`;
+const si=a("https://github.com/FrizzleM/SideInstaller","SideInstaller instructions");
+const finish=["Open SideInstaller with LocalDevVPN connected and sign in on the device.","Tap Install SideStore + LiveContainer."];
+document.getElementById("f").onsubmit=e=>{
+e.preventDefault();
+const out=document.getElementById("out");
+const m=document.getElementById("v").value.trim().match(/^(\d{1,2})(?:\.(\d{1,2}))?(?:\.\d+)?$/);
+if(!m){out.textContent="Enter a version number like 17.4 or 26.2.";return}
+const M=+m[1],n=+(m[2]||0);let s;
+if(M>=27)s=["Install LocalDevVPN and a-Shell mini from the App Store.","Turn on Developer Mode.",`Install SideInstaller with siboot, following the ${si}.`,...finish];
+else if(M>17||(M===17&&n>=4))s=[`On a computer, make a ${M===26&&n>=4?"remote pairing file":"pairing file"}.`,`Install SideInstaller using the ${si}. (Or use ${a("https://github.com/nab138/iloader","iloader")} on the computer to install SideStore directly, and skip the rest.)`,"Install LocalDevVPN from the App Store.",...finish];
+else s=[`SideInstaller needs iOS 17.4 or later. Check ${a("https://sidestore.io","SideStore’s own guide")} for your version.`];
+if((M>=14&&M<16)||(M===16&&n<=6)||(M===17&&n===0))s.push(`Your version may support ${a("https://github.com/opa334/TrollStore","TrollStore")}, which installs apps permanently. Check its supported list first.`);
+out.innerHTML="<ol>"+s.map(x=>"<li>"+x+"</li>").join("")+"</ol>";
+};
+const show=()=>{let s=0;try{s=+localStorage.getItem("r")}catch(e){}if(s)document.getElementById("d").textContent=Date.now()<s?"Refresh again by "+new Date(s).toLocaleDateString():"Your 7 days are up. Refresh in SideStore."};
+document.getElementById("r").onclick=()=>{const s=Date.now()+6048e5;try{localStorage.setItem("r",s)}catch(e){}document.getElementById("d").textContent="Refresh again by "+new Date(s).toLocaleDateString()};
+show();
+</script>
+</body>
+</html>
